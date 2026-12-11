@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PROBABILITY WORLD: THE MATH ADVENTURE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --pixel-font: 'Press Start 2P', monospace;
+      --vt-font: 'VT323', monospace;
+      --clean-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #1a2436;
+      font-family: var(--clean-font);
+      touch-action: manipulation;
+    }
+    .font-pixel {
+      font-family: var(--pixel-font);
+      line-height: 1.5;
+    }
+    .font-vt {
+      font-family: var(--vt-font);
+    }
+    .font-clean {
+      font-family: var(--clean-font);
+      line-height: 1.65;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+    }
+
+    /* Growtopia style Pixel Panels & Buttons */
+    .gt-panel {
+      background: linear-gradient(180deg, #3b6ea5 0%, #264b75 100%);
+      border: 4px solid #122236;
+      box-shadow:
+        inset 0 4px 0 #6ca6e0,
+        inset 0 -4px 0 #19324f,
+        0 8px 0 rgba(0, 0, 0, 0.45);
+      border-radius: 6px;
+      color: #ffffff;
+    }
+    .gt-parchment {
+      background: #fdf8ee;
+      border: 3px solid #8a5a2b;
+      box-shadow: inset 0 0 0 2px #e8d5b0, 0 4px 10px rgba(0, 0, 0, 0.25);
+      color: #1e293b;
+      border-radius: 8px;
+      font-family: var(--clean-font);
+    }
+    .gt-btn {
+      font-family: var(--pixel-font);
+      background: linear-gradient(180deg, #62c43b 0%, #3d8f20 100%);
+      border: 3px solid #153609;
+      box-shadow: inset 0 3px 0 #95eb71, inset 0 -3px 0 #265c12, 0 4px 0 #0d2105;
+      color: #fff;
+      text-shadow: 2px 2px 0 #153609;
+      cursor: pointer;
+      transition: transform 0.06s ease;
+    }
+    .gt-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+    .gt-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: inset 0 2px 0 #95eb71, 0 1px 0 #0d2105;
+    }
+    .gt-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: grayscale(0.6);
+    }
+    .gt-btn-blue {
+      background: linear-gradient(180deg, #4da6ff 0%, #2068b5 100%);
+      border-color: #0d2a4a;
+      box-shadow: inset 0 3px 0 #8cc7ff, inset 0 -3px 0 #144375, 0 4px 0 #07192e;
+      text-shadow: 2px 2px 0 #0d2a4a;
+    }
+    .gt-btn-gold {
+      background: linear-gradient(180deg, #f5b922 0%, #c48408 100%);
+      border-color: #4d3200;
+      box-shadow: inset 0 3px 0 #ffe07d, inset 0 -3px 0 #8a5b00, 0 4px 0 #2b1b00;
+      text-shadow: 2px 2px 0 #4d3200;
+    }
+    .gt-btn-red {
+      background: linear-gradient(180deg, #e84a4a 0%, #a82020 100%);
+      border-color: #450909;
+      box-shadow: inset 0 3px 0 #ff8585, inset 0 -3px 0 #701111, 0 4px 0 #290404;
+      text-shadow: 2px 2px 0 #450909;
+    }
+
+    /* Custom Scrollbar for Modals */
+    .gt-scroll::-webkit-scrollbar {
+      width: 10px;
+    }
+    .gt-scroll::-webkit-scrollbar-track {
+      background: #e5d4b3;
+      border-radius: 6px;
+    }
+    .gt-scroll::-webkit-scrollbar-thumb {
+      background: #8a5a2b;
+      border-radius: 6px;
+      border: 2px solid #e5d4b3;
+    }
+
+    /* Math formatting inside clean explanations */
+    .math-formula-box {
+      background: #1e293b;
+      color: #f8fafc;
+      border-left: 5px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-family: var(--clean-font);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.01em;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 4px;
+      font-size: 0.92em;
+    }
+    .frac > span:first-child {
+      border-bottom: 2px solid currentColor;
+      padding: 0 4px 1px;
+    }
+    .frac > span:last-child {
+      padding: 1px 4px 0;
+    }
+
+    /* Allow selection inside reflection inputs */
+    textarea, input {
+      user-select: text;
+      -webkit-user-select: text;
+      font-family: var(--clean-font);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 2.6s ease-in-out infinite;
+    }
+
+    /* Landscape compact adjustments for short mobile screens */
+    @media (max-height: 480px) {
+      .hud-bar { padding: 4px 8px !important; }
+      .hud-pill { padding: 2px 6px !important; font-size: 9px !important; }
+      .touch-btn { width: 48px !important; height: 48px !important; font-size: 16px !important; }
+      .modal-card { max-height: 92vh !important; padding: 10px !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- GAME CANVAS -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- PORTRAIT ORIENTATION WARNING (Auto-shows on mobile portrait) -->
+  <div id="portraitNotice" class="hidden fixed inset-0 z-50 bg-slate-950/95 flex flex-col items-center justify-center p-6 text-center text-white">
+    <div class="text-5xl mb-4 animate-bounce">📱🔄</div>
+    <h2 class="font-pixel text-sm sm:text-base text-yellow-300 mb-3">MODE LANDSCAPE DISARANKAN</h2>
+    <p class="font-clean text-sm text-slate-200 max-w-sm mb-5">
+      Putar perangkat kamu ke posisi mendatar (landscape) atau tekan tombol di bawah agar tampilan pulau dan penjelasan materi terlihat penuh &amp; nyaman!
+    </p>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <button onclick="enterLandscapeMode()" class="gt-btn px-5 py-3 text-xs rounded">
+        🖥️ AKTIFKAN FULLSCREEN LANDSCAPE
+      </button>
+      <button onclick="dismissPortraitNotice()" class="gt-btn gt-btn-blue px-4 py-3 text-xs rounded">
+        LANJUTKAN SAJA
+      </button>
+    </div>
+  </div>
+
+  <!-- TOP HUD (Visible during Gameplay) -->
+  <div id="hud" class="hidden fixed top-0 left-0 right-0 z-20 p-2 sm:p-3 hud-bar flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+    <!-- Left Info -->
+    <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto flex-wrap">
+      <button onclick="openMenuModal()" class="gt-btn gt-btn-blue px-2.5 py-1.5 text-[10px] sm:text-xs rounded">
+        ☰ MENU
+      </button>
+      <div class="gt-panel px-2.5 py-1.5 hud-pill flex items-center gap-2 text-[10px] sm:text-xs font-pixel">
+        <span id="hudIslandBadge" class="text-yellow-300">PULAU 1: FACTORIAL FOREST</span>
+      </div>
+    </div>
+
+    <!-- Center Island Switcher -->
+    <div id="islandNav" class="flex items-center gap-1 pointer-events-auto bg-slate-900/85 p-1 rounded border-2 border-slate-700">
+      <button onclick="switchIsland(0)" id="navIsl0" class="px-2 py-1 text-[10px] sm:text-xs font-pixel rounded bg-emerald-600 text-white">P1</button>
+      <button onclick="switchIsland(1)" id="navIsl1" class="px-2 py-1 text-[10px] sm:text-xs font-pixel rounded bg-slate-700 text-slate-400">🔒P2</button>
+      <button onclick="switchIsland(2)" id="navIsl2" class="px-2 py-1 text-[10px] sm:text-xs font-pixel rounded bg-slate-700 text-slate-400">🔒P3</button>
+      <button onclick="switchIsland(3)" id="navIsl3" class="px-2 py-1 text-[10px] sm:text-xs font-pixel rounded bg-slate-700 text-slate-400">🔒P4</button>
+    </div>
+
+    <!-- Right Stats & Controls -->
+    <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+      <div class="gt-panel px-2.5 py-1 hud-pill flex items-center gap-1.5 text-[10px] sm:text-xs font-pixel">
+        <span class="text-cyan-300">💎</span>
+        <span id="hudGems">0</span>
+      </div>
+      <div class="gt-panel px-2.5 py-1 hud-pill flex items-center gap-1.5 text-[10px] sm:text-xs font-pixel">
+        <span class="text-amber-300">⭐</span>
+        <span id="hudScore">0</span>
+      </div>
+      <div class="gt-panel px-2.5 py-1 hud-pill hidden md:flex items-center gap-1.5 text-[10px] sm:text-xs font-pixel">
+        <span class="text-lime-300">✅</span>
+        <span id="hudProgress">0/20</span>
+      </div>
+      <button onclick="enterLandscapeMode()" id="landscapeBtn" title="Mode Landscape Fullscreen" class="gt-btn gt-btn-blue px-2.5 py-1.5 text-[10px] sm:text-xs rounded">
+        🖥️ LANDSCAPE
+      </button>
+      <button onclick="toggleSound()" id="soundBtn" class="gt-btn gt-btn-gold px-2.5 py-1.5 text-[10px] sm:text-xs rounded">
+        🔊
+      </button>
+    </div>
+  </div>
+
+  <!-- INTERACTION PROMPT FLOATING BAR -->
+  <div id="interactPrompt" class="hidden fixed bottom-20 sm:bottom-24 left-1/2 -translate-x-1/2 z-20 pointer-events-auto">
+    <button onclick="triggerInteraction()" class="gt-btn gt-btn-gold px-4 py-2.5 text-[10px] sm:text-xs rounded animate-bounce">
+      [E / KLIK] <span id="interactText">BICARA DENGAN NPC</span>
+    </button>
+  </div>
+
+  <!-- TOUCH / ON-SCREEN CONTROLS (Landscape friendly) -->
+  <div id="touchControls" class="hidden fixed bottom-2 sm:bottom-3 left-3 right-3 z-20 flex justify-between items-end pointer-events-none">
+    <div class="flex gap-2 pointer-events-auto">
+      <button id="btnLeft" class="gt-btn gt-btn-blue touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-lg text-base sm:text-lg flex items-center justify-center opacity-85 active:opacity-100">◀</button>
+      <button id="btnRight" class="gt-btn gt-btn-blue touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-lg text-base sm:text-lg flex items-center justify-center opacity-85 active:opacity-100">▶</button>
+    </div>
+    <div class="flex gap-2 pointer-events-auto">
+      <button id="btnInteract" onclick="triggerInteraction()" class="gt-btn gt-btn-gold touch-btn w-12 h-12 sm:w-14 sm:h-14 rounded-lg text-[10px] sm:text-xs flex items-center justify-center opacity-85 active:opacity-100">AKSI</button>
+      <button id="btnJump" class="gt-btn touch-btn w-14 h-12 sm:w-16 sm:h-14 rounded-lg text-xs sm:text-sm flex items-center justify-center opacity-85 active:opacity-100">▲</button>
+    </div>
+  </div>
+
+  <!-- MAIN MENU OVERLAY -->
+  <div id="mainMenu" class="fixed inset-0 z-30 flex items-center justify-center p-3 sm:p-4 bg-slate-950/55 backdrop-blur-[2px]">
+    <div class="gt-panel max-w-2xl w-full p-4 sm:p-6 text-center relative max-h-[94vh] overflow-y-auto gt-scroll">
+      <!-- Top right sound & landscape buttons -->
+      <div class="flex justify-end gap-2 mb-2">
+        <button onclick="enterLandscapeMode()" class="gt-btn gt-btn-blue px-2.5 py-1.5 text-[10px] rounded">🖥️ LANDSCAPE</button>
+        <button onclick="toggleSound()" id="menuSoundBtn" class="gt-btn gt-btn-gold px-2.5 py-1.5 text-[10px] rounded">🔊 SFX: ON</button>
+      </div>
+
+      <div class="inline-block bg-amber-400 text-slate-950 font-pixel text-[9px] sm:text-[10px] px-3 py-1 rounded border-2 border-amber-900 mb-2">
+        MATEMATIKA KELAS XII SMA • PELUANG &amp; KAIDAH PENCACAHAN
+      </div>
+
+      <h1 class="font-pixel text-base sm:text-2xl text-yellow-300 drop-shadow-[0_4px_0_#102038] mb-1.5 animate-float">
+        PROBABILITY WORLD
+      </h1>
+      <p class="font-pixel text-[10px] sm:text-xs text-cyan-200 mb-4">
+        THE MATH ADVENTURE
+      </p>
+
+      <!-- Pixel Character Preview Box -->
+      <div class="gt-parchment p-3 mb-4 flex flex-col sm:flex-row items-center justify-center gap-3 text-left">
+        <div class="w-14 h-14 bg-sky-200 border-2 border-amber-800 rounded-lg flex items-center justify-center text-3xl shrink-0">
+          🧑‍🎓
+        </div>
+        <div class="font-clean text-sm text-slate-800">
+          <p class="font-bold text-amber-950 text-base">Selamat datang, Petualang Matematika!</p>
+          <p class="text-slate-700">Jelajahi 4 pulau rahasia, kumpulkan <span class="font-bold text-cyan-700">💎 Gems</span>, pelajari materi dari para Guru NPC, dan taklukkan tantangan Peluang!</p>
+        </div>
+      </div>
+
+      <!-- Menu Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
+        <button onclick="startGame()" class="gt-btn py-3 px-4 text-xs sm:text-sm rounded col-span-1 sm:col-span-3">
+          ▶ PLAY ADVENTURE
+        </button>
+        <button onclick="openObjectivesModal()" class="gt-btn gt-btn-gold py-2.5 px-3 text-[10px] sm:text-xs rounded">
+          🎯 TUJUAN BELAJAR
+        </button>
+        <button onclick="openAllMaterialsModal()" class="gt-btn gt-btn-blue py-2.5 px-3 text-[10px] sm:text-xs rounded">
+          📖 BUKU MATERI
+        </button>
+        <button onclick="openGuideModal()" class="gt-btn gt-btn-blue py-2.5 px-3 text-[10px] sm:text-xs rounded">
+          ❓ PETUNJUK
+        </button>
+      </div>
+
+      <div id="savedProgressInfo" class="hidden text-xs font-clean text-emerald-200 mt-1">
+        💾 Progres tersimpan ditemukan! Klik PLAY untuk melanjutkan petualangan.
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LEARNING OBJECTIVES (TUJUAN PEMBELAJARAN) -->
+  <div id="objectivesModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-black/75">
+    <div class="gt-panel modal-card max-w-2xl w-full p-4 sm:p-6 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between border-b-2 border-sky-300/30 pb-2.5 mb-3">
+        <h2 class="font-pixel text-xs sm:text-base text-yellow-300">🎯 TUJUAN PEMBELAJARAN</h2>
+        <button onclick="closeModal('objectivesModal')" class="gt-btn gt-btn-red px-2.5 py-1 text-xs rounded">X</button>
+      </div>
+      <div class="gt-parchment p-4 overflow-y-auto gt-scroll space-y-2.5 text-sm sm:text-base">
+        <p class="font-bold text-amber-950 border-b border-amber-300 pb-2">
+          Setelah menyelesaikan petualangan di Probability World, siswa diharapkan mampu:
+        </p>
+        <div class="flex items-start gap-3 bg-white p-2.5 rounded-lg border border-amber-200 shadow-sm">
+          <span class="bg-emerald-600 text-white font-bold px-2.5 py-0.5 rounded text-xs mt-0.5">1</span>
+          <p class="text-slate-800">Memahami konsep <strong>faktorial</strong> serta sifat-sifat perhitungannya.</p>
+        </div>
+        <div class="flex items-start gap-3 bg-white p-2.5 rounded-lg border border-amber-200 shadow-sm">
+          <span class="bg-emerald-600 text-white font-bold px-2.5 py-0.5 rounded text-xs mt-0.5">2</span>
+          <p class="text-slate-800">Menerapkan <strong>aturan pengisian tempat (filling slots)</strong> dan kaidah perkalian.</p>
+        </div>
+        <div class="flex items-start gap-3 bg-white p-2.5 rounded-lg border border-amber-200 shadow-sm">
+          <span class="bg-emerald-600 text-white font-bold px-2.5 py-0.5 rounded text-xs mt-0.5">3</span>
+          <p class="text-slate-800">Menyelesaikan permasalahan <strong>permutasi</strong> dengan tepat.</p>
+        </div>
+        <div class="flex items-start gap-3 bg-white p-2.5 rounded-lg border border-amber-200 shadow-sm">
+          <span class="bg-emerald-600 text-white font-bold px-2.5 py-0.5 rounded text-xs mt-0.5">4</span>
+          <p class="text-slate-800">Menyelesaikan permasalahan <strong>kombinasi</strong> dengan tepat.</p>
+        </div>
+        <div class="flex items-start gap-3 bg-white p-2.5 rounded-lg border border-amber-200 shadow-sm">
+          <span class="bg-emerald-600 text-white font-bold px-2.5 py-0.5 rounded text-xs mt-0.5">5</span>
+          <p class="text-slate-800">Membedakan penggunaan <strong>permutasi dan kombinasi</strong> dalam kehidupan sehari-hari.</p>
+        </div>
+      </div>
+      <div class="mt-3 text-right">
+        <button onclick="closeModal('objectivesModal')" class="gt-btn px-4 py-2 text-xs rounded">MENGERTI!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: HOW TO PLAY (PETUNJUK) -->
+  <div id="guideModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-black/75">
+    <div class="gt-panel modal-card max-w-2xl w-full p-4 sm:p-6 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between border-b-2 border-sky-300/30 pb-2.5 mb-3">
+        <h2 class="font-pixel text-xs sm:text-base text-yellow-300">❓ PETUNJUK BERMAIN</h2>
+        <button onclick="closeModal('guideModal')" class="gt-btn gt-btn-red px-2.5 py-1 text-xs rounded">X</button>
+      </div>
+      <div class="gt-parchment p-4 overflow-y-auto gt-scroll space-y-3 text-sm sm:text-base">
+        <div>
+          <h3 class="font-bold text-amber-900 mb-1">🎮 Kontrol Karakter</h3>
+          <ul class="list-disc pl-5 space-y-1 text-slate-800">
+            <li><strong>Gerak Kiri / Kanan:</strong> Tombol <kbd class="bg-slate-200 px-1.5 py-0.5 rounded border border-slate-400 text-xs font-bold">A</kbd> / <kbd class="bg-slate-200 px-1.5 py-0.5 rounded border border-slate-400 text-xs font-bold">D</kbd> atau Panah <kbd class="bg-slate-200 px-1.5 py-0.5 rounded border border-slate-400 text-xs font-bold">◀</kbd> / <kbd class="bg-slate-200 px-1.5 py-0.5 rounded border border-slate-400 text-xs font-bold">▶</kbd>.</li>
+            <li><strong>Melompat:</strong> Tombol <kbd class="bg-slate-200 px-1.5 py-0.5 rounded border border-slate-400 text-xs font-bold">W</kbd>, <kbd class="bg-slate-200 px-1.5 py-0.5 rounded border border-slate-400 text-xs font-bold">▲</kbd>, atau <kbd class="bg-slate-200 px-1.5 py-0.5 rounded border border-slate-400 text-xs font-bold">SPASI</kbd>.</li>
+            <li><strong>Interaksi (NPC / Batu Kuis / Peti / Portal):</strong> Dekati objek lalu tekan <kbd class="bg-slate-200 px-1.5 py-0.5 rounded border border-slate-400 text-xs font-bold">E</kbd>, <kbd class="bg-slate-200 px-1.5 py-0.5 rounded border border-slate-400 text-xs font-bold">ENTER</kbd>, atau klik langsung pada layar!</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-amber-900 mb-1">🏝️ Alur Misi Tiap Pulau</h3>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-800">
+            <li>Temui <strong>NPC Guru</strong> untuk mempelajari materi dan rumus pulau tersebut.</li>
+            <li>Kumpulkan <strong>💎 Gems</strong> melayang di sepanjang platform.</li>
+            <li>Buka <strong>🗿 Batu Latihan Soal</strong> dan jawab 5 soal pilihan ganda (+100 gems &amp; +100 skor tiap soal benar).</li>
+            <li>Buka <strong>🎁 Peti Harta Karun</strong> (terbuka setelah 5 soal selesai) untuk bonus +200 gems!</li>
+            <li>Masuki <strong>🌀 Portal Pulau</strong> untuk menuju pulau berikutnya hingga <strong>Kuil Refleksi</strong>.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="mt-3 text-right">
+        <button onclick="closeModal('guideModal')" class="gt-btn px-4 py-2 text-xs rounded">SIAP BERPETUALANG!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NPC MATERIAL (MATERI PEMBELAJARAN) -->
+  <div id="materialModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-black/80">
+    <div class="gt-panel modal-card max-w-4xl w-full p-4 sm:p-6 max-h-[92vh] flex flex-col">
+      <!-- Header -->
+      <div class="flex items-center justify-between border-b-2 border-sky-300/30 pb-2.5 mb-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span id="matNpcIcon" class="text-2xl sm:text-3xl bg-sky-900/80 p-1.5 rounded border border-sky-400">🧙‍♂️</span>
+          <div>
+            <h2 id="matTitle" class="font-pixel text-[11px] sm:text-sm text-yellow-300">MATERI PULAU 1</h2>
+            <p id="matSubtitle" class="font-clean text-xs sm:text-sm font-semibold text-cyan-200">NPC Guru Matematika</p>
+          </div>
+        </div>
+        <button onclick="closeModal('materialModal')" class="gt-btn gt-btn-red px-2.5 py-1 text-xs rounded">X</button>
+      </div>
+
+      <!-- Island Tabs (when opened from Main Menu Buku Materi) -->
+      <div id="matTabs" class="hidden flex flex-wrap gap-1.5 mb-3 shrink-0">
+        <button onclick="renderMaterial(0, true)" class="gt-btn gt-btn-blue px-2.5 py-1.5 text-[10px] rounded">1. Faktorial</button>
+        <button onclick="renderMaterial(1, true)" class="gt-btn gt-btn-blue px-2.5 py-1.5 text-[10px] rounded">2. Pengisian Tempat</button>
+        <button onclick="renderMaterial(2, true)" class="gt-btn gt-btn-blue px-2.5 py-1.5 text-[10px] rounded">3. Permutasi</button>
+        <button onclick="renderMaterial(3, true)" class="gt-btn gt-btn-blue px-2.5 py-1.5 text-[10px] rounded">4. Kombinasi</button>
+      </div>
+
+      <!-- Clean & Structured Content Body -->
+      <div id="matBody" class="gt-parchment p-4 sm:p-5 overflow-y-auto gt-scroll space-y-4 text-sm sm:text-base flex-1">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Footer -->
+      <div class="mt-3 flex flex-wrap justify-between items-center gap-2 shrink-0">
+        <button id="matStartQuizBtn" onclick="closeModal('materialModal'); openQuizModal(currentIsland);" class="gt-btn gt-btn-gold px-4 py-2 text-[10px] sm:text-xs rounded">
+          ⚔️ LANJUT LATIHAN SOAL
+        </button>
+        <button onclick="closeModal('materialModal')" class="gt-btn px-4 py-2 text-[10px] sm:text-xs rounded">
+          TUTUP MATERI
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INTERACTIVE QUIZ (LATIHAN SOAL) -->
+  <div id="quizModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-black/80">
+    <div class="gt-panel modal-card max-w-3xl w-full p-4 sm:p-6 max-h-[92vh] flex flex-col">
+      <!-- Header -->
+      <div class="flex items-center justify-between border-b-2 border-sky-300/30 pb-2.5 mb-3 shrink-0">
+        <div>
+          <h2 id="quizHeaderTitle" class="font-pixel text-[11px] sm:text-sm text-yellow-300">LATIHAN SOAL PULAU 1</h2>
+          <p id="quizSubHeader" class="font-clean text-xs sm:text-sm font-semibold text-cyan-200">Selesaikan 5 soal untuk membuka Peti &amp; Portal!</p>
+        </div>
+        <button onclick="closeModal('quizModal')" class="gt-btn gt-btn-red px-2.5 py-1 text-xs rounded">X</button>
+      </div>
+
+      <!-- Question Navigator Pills -->
+      <div id="quizPills" class="flex items-center justify-between gap-2 mb-3 shrink-0">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Question Body -->
+      <div class="gt-parchment p-4 sm:p-5 overflow-y-auto gt-scroll flex-1 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span id="quizDiffBadge" class="px-2.5 py-1 rounded text-xs font-bold uppercase bg-emerald-700 text-white">TINGKAT: MUDAH</span>
+          <span id="quizStatusBadge" class="text-xs sm:text-sm font-bold text-amber-900">Hadiah: +100 💎</span>
+        </div>
+
+        <p id="quizQuestionText" class="font-clean text-base sm:text-lg font-bold text-slate-900 leading-relaxed bg-white p-3.5 rounded-lg border border-amber-300 shadow-sm">
+          Pertanyaan muncul di sini...
+        </p>
+
+        <!-- Options -->
+        <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <!-- Injected via JS -->
+        </div>
+
+        <!-- Feedback / Pembahasan Box -->
+        <div id="quizFeedback" class="hidden p-3.5 rounded-lg border-2 font-clean text-sm sm:text-base mt-2 leading-relaxed">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="mt-3 flex flex-wrap justify-between items-center gap-2 shrink-0">
+        <button onclick="closeModal('quizModal'); openMaterialModal(currentIsland);" class="gt-btn gt-btn-blue px-3 py-2 text-[10px] sm:text-xs rounded">
+          📖 LIHAT MATERI
+        </button>
+        <div class="flex gap-2">
+          <button id="quizNextBtn" onclick="nextQuizQuestion()" class="hidden gt-btn px-4 py-2 text-[10px] sm:text-xs rounded">
+            SOAL BERIKUTNYA ▶
+          </button>
+          <button id="quizFinishBtn" onclick="finishIslandQuiz()" class="hidden gt-btn gt-btn-gold px-4 py-2 text-[10px] sm:text-xs rounded">
+            🎉 SELESAIKAN PULAU
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: REFLECTION (REFLEKSI PEMBELAJARAN) -->
+  <div id="reflectionModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-black/80">
+    <div class="gt-panel modal-card max-w-3xl w-full p-4 sm:p-6 max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between border-b-2 border-sky-300/30 pb-2.5 mb-3 shrink-0">
+        <div>
+          <h2 class="font-pixel text-[11px] sm:text-sm text-yellow-300">📝 REFLEKSI PEMBELAJARAN</h2>
+          <p class="font-clean text-xs sm:text-sm text-cyan-200">Selamat! Kamu telah menaklukkan seluruh 4 Pulau Probability World!</p>
+        </div>
+        <button onclick="closeModal('reflectionModal')" class="gt-btn gt-btn-red px-2.5 py-1 text-xs rounded">X</button>
+      </div>
+
+      <form id="reflectionForm" onsubmit="submitReflection(event)" class="gt-parchment p-4 overflow-y-auto gt-scroll space-y-3 text-sm sm:text-base flex-1">
+        <div>
+          <label class="block font-bold text-amber-950 mb-1">1. Materi apa yang paling mudah kamu pahami?</label>
+          <textarea id="ref1" required rows="2" placeholder="Tuliskan jawabanmu di sini..." class="w-full p-2.5 rounded-lg border-2 border-amber-700 bg-white text-slate-900 focus:outline-none focus:border-emerald-600"></textarea>
+        </div>
+        <div>
+          <label class="block font-bold text-amber-950 mb-1">2. Materi apa yang paling sulit kamu pelajari?</label>
+          <textarea id="ref2" required rows="2" placeholder="Tuliskan jawabanmu di sini..." class="w-full p-2.5 rounded-lg border-2 border-amber-700 bg-white text-slate-900 focus:outline-none focus:border-emerald-600"></textarea>
+        </div>
+        <div>
+          <label class="block font-bold text-amber-950 mb-1">3. Apa perbedaan permutasi dan kombinasi?</label>
+          <textarea id="ref3" required rows="2" placeholder="Jelaskan dengan bahasamu sendiri..." class="w-full p-2.5 rounded-lg border-2 border-amber-700 bg-white text-slate-900 focus:outline-none focus:border-emerald-600"></textarea>
+        </div>
+        <div>
+          <label class="block font-bold text-amber-950 mb-1">4. Bagaimana penerapan faktorial dan kaidah pencacahan dalam kehidupan sehari-hari?</label>
+          <textarea id="ref4" required rows="2" placeholder="Berikan contoh nyatanya..." class="w-full p-2.5 rounded-lg border-2 border-amber-700 bg-white text-slate-900 focus:outline-none focus:border-emerald-600"></textarea>
+        </div>
+        <div>
+          <label class="block font-bold text-amber-950 mb-1">5. Apakah game ini membantu kamu memahami materi peluang?</label>
+          <textarea id="ref5" required rows="2" placeholder="Ceritakan pengalaman belajarmu..." class="w-full p-2.5 rounded-lg border-2 border-amber-700 bg-white text-slate-900 focus:outline-none focus:border-emerald-600"></textarea>
+        </div>
+      </form>
+
+      <div class="mt-3 flex justify-end gap-2 shrink-0">
+        <button type="submit" form="reflectionForm" class="gt-btn gt-btn-gold px-5 py-2.5 text-xs rounded">
+          📨 KIRIM REFLEKSI &amp; LIHAT HASIL AKHIR
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: FINAL RESULTS (HASIL AKHIR) -->
+  <div id="finalModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85">
+    <div class="gt-panel modal-card max-w-2xl w-full p-4 sm:p-6 text-center max-h-[92vh] overflow-y-auto gt-scroll">
+      <div class="text-4xl mb-2">🏆👑🏆</div>
+      <h2 class="font-pixel text-sm sm:text-lg text-yellow-300 mb-1">PETUALANGAN SELESAI!</h2>
+      <p class="font-clean text-sm text-cyan-200 mb-4">Kamu telah menguasai Kaidah Pencacahan &amp; Peluang!</p>
+
+      <div class="gt-parchment p-4 mb-4 space-y-3 text-left">
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-amber-100 border-2 border-amber-700 p-2.5 rounded-lg">
+            <div class="font-pixel text-[9px] text-amber-900 mb-1">TOTAL SKOR</div>
+            <div id="finalScore" class="font-pixel text-sm sm:text-base text-amber-700">0</div>
+          </div>
+          <div class="bg-cyan-100 border-2 border-cyan-700 p-2.5 rounded-lg">
+            <div class="font-pixel text-[9px] text-cyan-900 mb-1">TOTAL GEMS</div>
+            <div id="finalGems" class="font-pixel text-sm sm:text-base text-cyan-700">0 💎</div>
+          </div>
+          <div class="bg-emerald-100 border-2 border-emerald-700 p-2.5 rounded-lg">
+            <div class="font-pixel text-[9px] text-emerald-900 mb-1">SOAL BENAR</div>
+            <div id="finalSolved" class="font-pixel text-sm sm:text-base text-emerald-700">20/20</div>
+          </div>
+        </div>
+
+        <div class="bg-white border-2 border-amber-600 p-3 rounded-lg text-center">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">GELAR PENCAPAIAN</div>
+          <div id="finalRank" class="font-pixel text-xs sm:text-sm text-emerald-700 mt-1">GRANDMASTER OF PROBABILITY</div>
+        </div>
+
+        <div id="reflectionSummaryBox" class="bg-amber-50 border border-amber-400 p-3 rounded-lg text-xs sm:text-sm text-slate-800 space-y-1">
+          <div class="font-bold text-amber-950">Catatan Refleksi Tersimpan:</div>
+          <p id="refSummaryText" class="italic text-slate-700"></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="closeModal('finalModal')" class="gt-btn gt-btn-blue px-4 py-2.5 text-xs rounded">
+          🌍 JELAJAHI DUNIA LAGI
+        </button>
+        <button onclick="resetGame()" class="gt-btn gt-btn-red px-4 py-2.5 text-xs rounded">
+          🔄 ULANGI PERMAINAN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 gt-panel px-4 py-2 text-xs font-pixel text-yellow-300 shadow-lg pointer-events-none text-center">
+    +100 GEMS!
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. WEB AUDIO API 8-BIT SOUND SYNTHESIZER
+    // ==========================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, type, duration, vol = 0.12, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      jump: () => {
+        playTone(260, 'square', 0.08, 0.08, 0);
+        playTone(420, 'square', 0.12, 0.08, 0.05);
+      },
+      gem: () => {
+        playTone(880, 'sine', 0.09, 0.12, 0);
+        playTone(1320, 'sine', 0.16, 0.12, 0.07);
+      },
+      correct: () => {
+        playTone(523.25, 'square', 0.1, 0.1, 0);
+        playTone(659.25, 'square', 0.1, 0.1, 0.09);
+        playTone(783.99, 'square', 0.1, 0.1, 0.18);
+        playTone(1046.5, 'square', 0.25, 0.12, 0.27);
+      },
+      wrong: () => {
+        playTone(220, 'sawtooth', 0.18, 0.12, 0);
+        playTone(165, 'sawtooth', 0.28, 0.12, 0.15);
+      },
+      chest: () => {
+        [523, 659, 784, 1046, 1318].forEach((f, i) => playTone(f, 'triangle', 0.15, 0.14, i * 0.08));
+      },
+      click: () => {
+        playTone(600, 'square', 0.05, 0.07, 0);
+      }
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const hudBtn = document.getElementById('soundBtn');
+      const menuBtn = document.getElementById('menuSoundBtn');
+      if (hudBtn) hudBtn.textContent = soundEnabled ? '🔊' : '🔇';
+      if (menuBtn) menuBtn.textContent = soundEnabled ? '🔊 SFX: ON' : '🔇 SFX: OFF';
+      if (soundEnabled) sfx.click();
+    }
+
+    // ==========================================
+    // LANDSCAPE & FULLSCREEN MANAGEMENT
+    // ==========================================
+    let portraitDismissed = false;
+
+    async function enterLandscapeMode() {
+      sfx.click();
+      try {
+        const docEl = document.documentElement;
+        if (!document.fullscreenElement) {
+          if (docEl.requestFullscreen) {
+            await docEl.requestFullscreen();
+          } else if (docEl.webkitRequestFullscreen) {
+            await docEl.webkitRequestFullscreen();
+          }
+        }
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock('landscape');
+        }
+        showToast('🖥️ MODE LANDSCAPE AKTIF!');
+      } catch (err) {
+        showToast('💡 PUTAR LAYAR HP KE LANDSCAPE!');
+      }
+      checkOrientation();
+    }
+
+    function dismissPortraitNotice() {
+      portraitDismissed = true;
+      document.getElementById('portraitNotice').classList.add('hidden');
+    }
+
+    function checkOrientation() {
+      const isMobile = window.innerWidth < 768 || ('ontouchstart' in window);
+      const isPortrait = window.innerHeight > window.innerWidth;
+      const notice = document.getElementById('portraitNotice');
+      const touchControls = document.getElementById('touchControls');
+      const hudVisible = !document.getElementById('hud').classList.contains('hidden');
+
+      if (isMobile && isPortrait && !portraitDismissed) {
+        notice.classList.remove('hidden');
+      } else {
+        notice.classList.add('hidden');
+      }
+
+      if (hudVisible && isMobile) {
+        touchControls.classList.remove('hidden');
+      }
+    }
+
+    window.addEventListener('resize', checkOrientation);
+    window.addEventListener('orientationchange', checkOrientation);
+
+    // ==========================================
+    // 2. CURRICULUM DATA: MATERIALS & 20 QUESTIONS
+    // ==========================================
+    const ISLANDS_DATA = [
+      {
+        id: 0,
+        name: "FACTORIAL FOREST",
+        shortName: "PULAU 1: FACTORIAL FOREST",
+        npcName: "Prof. Fakta",
+        npcIcon: "🧙‍♂️",
+        theme: {
+          skyTop: "#4ea8de",
+          skyBottom: "#ade8f4",
+          groundTop: "#43aa8b",
+          groundDirt: "#7f4f24",
+          groundDark: "#582f0e",
+          treeLeaves: "#2d6a4f",
+          treeHighlight: "#52b788",
+          accent: "#2d6a4f"
+        },
+        material: {
+          title: "PULAU 1: FACTORIAL FOREST",
+          subtitle: "Disampaikan oleh Prof. Fakta — Penjaga Hutan Faktorial",
+          sections: [
+            {
+              heading: "1. Pengertian Faktorial",
+              content: `
+                <p><strong>Faktorial</strong> dari bilangan asli <strong>n</strong> adalah hasil perkalian semua bilangan asli secara berurutan dari <strong>n</strong> turun sampai <strong>1</strong>. Faktorial dilambangkan dengan tanda seru (<strong>n!</strong>) dan dibaca <em>"n faktorial"</em>.</p>
+                <p class="mt-1.5 text-slate-600 text-sm">Konsep faktorial sangat berguna untuk menghitung banyaknya cara mengurutkan sejumlah objek yang berbeda.</p>
+              `
+            },
+            {
+              heading: "2. Rumus Faktorial",
+              content: `
+                <div class="math-formula-box mb-2">
+                  n! = n × (n − 1) × (n − 2) × ... × 3 × 2 × 1
+                </div>
+                <p class="text-sm text-slate-700">Untuk setiap bilangan asli <em>n</em>, berlaku pula rumus rekursif: <strong>n! = n × (n − 1)!</strong></p>
+              `
+            },
+            {
+              heading: "3. Sifat-Sifat Penting Faktorial",
+              content: `
+                <ul class="list-disc pl-5 space-y-1.5">
+                  <li><strong>Kesepakatan Khusus:</strong> Nilai dari <span class="bg-amber-200 px-1.5 py-0.5 rounded font-bold text-amber-950">0! = 1</span> dan <span class="bg-amber-200 px-1.5 py-0.5 rounded font-bold text-amber-950">1! = 1</span>.</li>
+                  <li><strong>Penyederhanaan Pecahan:</strong> Pembagian faktorial dapat disederhanakan dengan mencoret faktor yang sama tanpa menghitung seluruh hasil kalinya.</li>
+                  <li><strong>Bentuk Umum:</strong> <span class="frac"><span>n!</span><span>(n − 1)!</span></span> = n</li>
+                </ul>
+              `
+            },
+            {
+              heading: "4. Contoh Perhitungan",
+              content: `
+                <div class="bg-white p-3 rounded-lg border border-amber-300 space-y-2">
+                  <div>
+                    <span class="font-bold text-emerald-800">Contoh A:</span> Hitung nilai dari <strong>5!</strong><br>
+                    <span class="text-slate-700">Penyelesaian: 5! = 5 × 4 × 3 × 2 × 1 = <strong>120</strong></span>
+                  </div>
+                  <hr class="border-amber-200">
+                  <div>
+                    <span class="font-bold text-emerald-800">Contoh B:</span> Sederhanakan 
+                    <span class="frac"><span>7!</span><span>5!</span></span><br>
+                    <span class="text-slate-700">Penyelesaian: 
+                    <span class="frac"><span>7 × 6 × 5!</span><span>5!</span></span> = 7 × 6 = <strong>42</strong></span>
+                  </div>
+                </div>
+              `
+            }
+          ]
+        },
+        questions: [
+          {
+            diff: "MUDAH",
+            q: "Berapakah nilai dari 4! + 0! ?",
+            options: ["24", "25", "4", "5"],
+            answer: 1,
+            explanation: "4! = 4 × 3 × 2 × 1 = 24, sedangkan menurut sifat faktorial 0! = 1. Jadi, 24 + 1 = 25."
+          },
+          {
+            diff: "MUDAH",
+            q: "Hasil dari 6! ÷ 4! adalah ...",
+            options: ["15", "24", "30", "120"],
+            answer: 2,
+            explanation: "6! / 4! = (6 × 5 × 4!) / 4! = 6 × 5 = 30."
+          },
+          {
+            diff: "SEDANG",
+            q: "Bentuk sederhana dari (8! ÷ 6!) − 5! adalah ...",
+            options: ["−64", "56", "−40", "176"],
+            answer: 0,
+            explanation: "8! / 6! = 8 × 7 = 56, dan 5! = 120. Maka 56 − 120 = −64."
+          },
+          {
+            diff: "SEDANG",
+            q: "Nilai dari 10! ÷ (7! × 3!) adalah ...",
+            options: ["60", "120", "240", "720"],
+            answer: 1,
+            explanation: "(10 × 9 × 8 × 7!) / (7! × 3 × 2 × 1) = (10 × 9 × 8) / 6 = 720 / 6 = 120."
+          },
+          {
+            diff: "SULIT",
+            q: "Jika (n + 1)! ÷ (n − 1)! = 42 dengan n bilangan asli, maka nilai n adalah ...",
+            options: ["5", "6", "7", "8"],
+            answer: 1,
+            explanation: "(n + 1)! / (n − 1)! = (n + 1) × n = 42. Karena 7 × 6 = 42, maka n = 6."
+          }
+        ]
+      },
+      {
+        id: 1,
+        name: "COUNTING ISLAND",
+        shortName: "PULAU 2: COUNTING ISLAND",
+        npcName: "Master Cacah",
+        npcIcon: "🧭",
+        theme: {
+          skyTop: "#f4a261",
+          skyBottom: "#fde4cf",
+          groundTop: "#e9c46a",
+          groundDirt: "#b5835a",
+          groundDark: "#7f5539",
+          treeLeaves: "#2a9d8f",
+          treeHighlight: "#76c893",
+          accent: "#e76f51"
+        },
+        material: {
+          title: "PULAU 2: COUNTING ISLAND",
+          subtitle: "Disampaikan oleh Master Cacah — Navigator Pulau Pencacahan",
+          sections: [
+            {
+              heading: "1. Pengertian Aturan Pengisian Tempat (Filling Slots)",
+              content: `
+                <p><strong>Aturan Pengisian Tempat</strong> adalah teknik menghitung banyaknya cara menyusun objek ke dalam beberapa posisi (kotak/slot) yang tersedia berdasarkan syarat yang diminta.</p>
+                <p class="mt-1.5 text-slate-600 text-sm">Setiap kotak diisi dengan <em>banyaknya pilihan</em> yang memenuhi syarat untuk posisi tersebut.</p>
+              `
+            },
+            {
+              heading: "2. Kaidah Perkalian & Penjumlahan",
+              content: `
+                <div class="math-formula-box mb-2">
+                  Total Cara = k₁ × k₂ × k₃ × ... × kₙ
+                </div>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Kaidah Perkalian (dan):</strong> Digunakan jika beberapa kegiatan dilakukan <strong>berurutan / sekaligus</strong> (k₁ × k₂ cara).</li>
+                  <li><strong>Kaidah Penjumlahan (atau):</strong> Digunakan jika kegiatan saling lepas / <strong>pilihan alternatif</strong> (k₁ + k₂ cara).</li>
+                </ul>
+              `
+            },
+            {
+              heading: "3. Visualisasi Diagram Pohon",
+              content: `
+                <p><strong>Diagram Pohon</strong> menggambarkan setiap cabang kemungkinan secara bertahap. Misalnya memilih <strong>2 baju</strong> (Merah, Biru) dan <strong>3 celana</strong> (Hitam, Putih, Abu):</p>
+                <div class="bg-amber-100 border border-amber-400 p-2.5 rounded-lg mt-1.5 font-mono text-xs sm:text-sm text-amber-950">
+                  Baju Merah ──► [Hitam, Putih, Abu] (3 pasang)<br>
+                  Baju Biru  ──► [Hitam, Putih, Abu] (3 pasang)<br>
+                  <strong>Total = 2 × 3 = 6 pasangan pakaian</strong>
+                </div>
+              `
+            },
+            {
+              heading: "4. Contoh Penerapan dalam Kehidupan Sehari-Hari",
+              content: `
+                <div class="bg-white p-3 rounded-lg border border-amber-300 space-y-1.5">
+                  <p class="font-bold text-amber-900">Soal: Menyusun PIN ATM 3 Angka Berbeda</p>
+                  <p>Dari angka <strong>{1, 2, 3, 4, 5}</strong> akan dibuat PIN 3 digit dengan angka <strong>tidak boleh berulang</strong>:</p>
+                  <ul class="list-disc pl-5 text-sm space-y-0.5">
+                    <li><strong>Slot 1 (Ratusan):</strong> Ada <strong>5</strong> pilihan angka.</li>
+                    <li><strong>Slot 2 (Puluhan):</strong> Tersisa <strong>4</strong> pilihan (1 sudah dipakai).</li>
+                    <li><strong>Slot 3 (Satuan):</strong> Tersisa <strong>3</strong> pilihan.</li>
+                  </ul>
+                  <p class="pt-1 font-bold text-emerald-800">Banyak PIN = 5 × 4 × 3 = 60 PIN.</p>
+                </div>
+              `
+            }
+          ]
+        },
+        questions: [
+          {
+            diff: "MUDAH",
+            q: "Rina memiliki 4 kemeja dan 3 rok. Banyak pasangan kemeja dan rok yang dapat dipakai Rina adalah ...",
+            options: ["7", "12", "16", "24"],
+            answer: 1,
+            explanation: "Berdasarkan kaidah perkalian: 4 kemeja × 3 rok = 12 pasangan."
+          },
+          {
+            diff: "MUDAH",
+            q: "Dari kota A ke kota B ada 3 jalur bus, dan dari kota B ke kota C ada 5 jalur bus. Banyak rute perjalanan pulang-pergi dari A ke C melalui B jika jalur pulang boleh sama adalah ...",
+            options: ["15", "30", "120", "225"],
+            answer: 3,
+            explanation: "Berangkat A→B→C = 3 × 5 = 15 rute. Pulang C→B→A = 5 × 3 = 15 rute. Total = 15 × 15 = 225 rute."
+          },
+          {
+            diff: "SEDANG",
+            q: "Dari angka 1, 2, 3, 4, 5, 6 akan disusun bilangan ratusan dengan angka yang berbeda. Banyak bilangan yang terbentuk adalah ...",
+            options: ["120", "180", "216", "720"],
+            answer: 0,
+            explanation: "Bilangan ratusan terdiri dari 3 slot (angka berbeda): 6 × 5 × 4 = 120 bilangan."
+          },
+          {
+            diff: "SEDANG",
+            q: "Dari angka 2, 3, 4, 5, 7 akan dibuat bilangan genap terdiri dari 3 angka berbeda. Banyak bilangan yang dapat dibentuk adalah ...",
+            options: ["24", "36", "48", "60"],
+            answer: 0,
+            explanation: "Syarat genap: satuan hanya bisa diisi {2, 4} = 2 pilihan. Ratusan = 4 pilihan, puluhan = 3 pilihan. Total = 4 × 3 × 2 = 24."
+          },
+          {
+            diff: "SULIT",
+            q: "Dari angka 0, 1, 2, 3, 4, 5 akan dibentuk bilangan ribuan (4 digit) yang lebih dari 3000 dan tidak ada angka berulang. Banyak bilangan tersebut adalah ...",
+            options: ["120", "180", "240", "360"],
+            answer: 1,
+            explanation: "Ribuan (>3000) bisa diisi {3, 4, 5} = 3 pilihan. Ratusan = 5 pilihan (termasuk 0), puluhan = 4 pilihan, satuan = 3 pilihan. Total = 3 × 5 × 4 × 3 = 180."
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: "PERMUTATION KINGDOM",
+        shortName: "PULAU 3: PERMUTATION KINGDOM",
+        npcName: "Raja Permuta",
+        npcIcon: "🤴",
+        theme: {
+          skyTop: "#5e60ce",
+          skyBottom: "#bdb2ff",
+          groundTop: "#7400b8",
+          groundDirt: "#4a4e69",
+          groundDark: "#22223b",
+          treeLeaves: "#9b5de5",
+          treeHighlight: "#f15bb5",
+          accent: "#7400b8"
+        },
+        material: {
+          title: "PULAU 3: PERMUTATION KINGDOM",
+          subtitle: "Disampaikan oleh Raja Permuta — Penguasa Kerajaan Urutan",
+          sections: [
+            {
+              heading: "1. Pengertian Permutasi",
+              content: `
+                <p><strong>Permutasi</strong> adalah susunan yang dapat dibentuk dari sekumpulan objek dengan <strong>MEMPERHATIKAN URUTAN</strong>.</p>
+                <div class="bg-purple-100 border border-purple-400 p-2.5 rounded-lg mt-1.5 text-purple-950 font-semibold">
+                  💡 Kata Kunci: Urutan <strong>AB ≠ BA</strong>. Digunakan pada pemilihan jabatan (Ketua, Sekretaris, Bendahara), juara lomba (Juara 1, 2, 3), atau penyusunan kode/kata.
+                </div>
+              `
+            },
+            {
+              heading: "2. Rumus Permutasi (r unsur dari n unsur berbeda)",
+              content: `
+                <div class="math-formula-box mb-2 flex items-center gap-2 flex-wrap">
+                  <span>P(n, r) = ₙPᵣ =</span>
+                  <span class="frac text-amber-300"><span>n!</span><span>(n − r)!</span></span>
+                  <span class="text-sm font-normal text-slate-300 ml-2">(dengan r ≤ n)</span>
+                </div>
+                <p class="text-sm text-slate-700">Jika semua <strong>n</strong> unsur disusun seluruhnya (r = n), maka <strong>P(n, n) = n!</strong></p>
+              `
+            },
+            {
+              heading: "3. Jenis Permutasi Khusus",
+              content: `
+                <ul class="list-disc pl-5 space-y-1.5">
+                  <li><strong>Permutasi dengan Unsur Sama:</strong> Jika terdapat <em>k₁, k₂, ...</em> unsur yang sama:
+                    <span class="frac font-bold"><span>n!</span><span>k₁! · k₂! · ...</span></span>
+                  </li>
+                  <li><strong>Permutasi Siklis (Melingkar):</strong> Menyusun <em>n</em> objek mengelilingi meja bundar:
+                    <span class="bg-purple-200 px-2 py-0.5 rounded font-bold text-purple-950">P_siklis = (n − 1)!</span>
+                  </li>
+                </ul>
+              `
+            },
+            {
+              heading: "4. Contoh Soal & Penerapan",
+              content: `
+                <div class="bg-white p-3 rounded-lg border border-amber-300 space-y-2">
+                  <p class="font-bold text-purple-900">Soal: Pemilihan Pengurus Kelas</p>
+                  <p>Dari <strong>6 kandidat</strong> akan dipilih <strong>Ketua, Sekretaris, dan Bendahara</strong>. Berapa banyak susunan pengurus yang mungkin?</p>
+                  <p class="text-slate-700">
+                    <strong>Penyelesaian:</strong> Karena jabatan berbeda (urutan penting), gunakan P(6, 3):<br>
+                    P(6, 3) = <span class="frac"><span>6!</span><span>(6 − 3)!</span></span> = <span class="frac"><span>6!</span><span>3!</span></span> = 6 × 5 × 4 = <strong>120 susunan</strong>.
+                  </p>
+                </div>
+              `
+            }
+          ]
+        },
+        questions: [
+          {
+            diff: "MUDAH",
+            q: "Nilai dari P(5, 2) adalah ...",
+            options: ["10", "20", "25", "60"],
+            answer: 1,
+            explanation: "P(5, 2) = 5! / (5 − 2)! = 5! / 3! = 5 × 4 = 20."
+          },
+          {
+            diff: "MUDAH",
+            q: "Dalam sebuah lomba lari yang diikuti 7 pelari, akan diambil Juara 1, Juara 2, dan Juara 3. Banyak susunan pemenang yang mungkin adalah ...",
+            options: ["35", "120", "210", "5040"],
+            answer: 2,
+            explanation: "Urutan juara diperhatikan, maka P(7, 3) = 7 × 6 × 5 = 210 susunan."
+          },
+          {
+            diff: "SEDANG",
+            q: "Banyak susunan kata berbeda yang dapat dibentuk dari semua huruf pada kata "MATEMATIKA" adalah ...",
+            options: ["151.200", "302.400", "604.800", "3.628.800"],
+            answer: 0,
+            explanation: "Total huruf = 10. Huruf sama: M=2, A=3, T=2. Permutasi = 10! / (2! × 3! × 2!) = 3.628.800 / 24 = 151.200."
+          },
+          {
+            diff: "SEDANG",
+            q: "Lima orang pengurus OSIS duduk mengelilingi meja bundar untuk rapat. Banyak susunan duduk yang berbeda adalah ...",
+            options: ["20", "24", "60", "120"],
+            answer: 1,
+            explanation: "Permutasi siklis untuk n = 5 adalah (5 − 1)! = 4! = 24 cara."
+          },
+          {
+            diff: "SULIT",
+            q: "Ayah, Ibu, dan 4 orang anaknya duduk mengelilingi meja makan bundar. Jika Ayah dan Ibu harus selalu duduk berdampingan, banyak cara mereka duduk adalah ...",
+            options: ["24", "48", "96", "120"],
+            answer: 1,
+            explanation: "Ayah & Ibu dianggap 1 unit sehingga total ada 5 unit melingkar → (5 − 1)! = 4! = 24. Posisi Ayah & Ibu bisa bertukar 2! = 2 cara. Total = 24 × 2 = 48."
+          }
+        ]
+      },
+      {
+        id: 3,
+        name: "COMBINATION TREASURE",
+        shortName: "PULAU 4: COMBINATION TREASURE",
+        npcName: "Kapten Kombi",
+        npcIcon: "🏴‍☠️",
+        theme: {
+          skyTop: "#0077b6",
+          skyBottom: "#90e0ef",
+          groundTop: "#ffb703",
+          groundDirt: "#9c6644",
+          groundDark: "#6f4518",
+          treeLeaves: "#38b000",
+          treeHighlight: "#70e000",
+          accent: "#d97706"
+        },
+        material: {
+          title: "PULAU 4: COMBINATION TREASURE",
+          subtitle: "Disampaikan oleh Kapten Kombi — Penjaga Pulau Harta Kombinasi",
+          sections: [
+            {
+              heading: "1. Pengertian Kombinasi",
+              content: `
+                <p><strong>Kombinasi</strong> adalah pemilihan sekumpulan objek dari keseluruhan objek yang tersedia <strong>TANPA MEMPERHATIKAN URUTAN</strong>.</p>
+                <div class="bg-amber-100 border border-amber-500 p-2.5 rounded-lg mt-1.5 text-amber-950 font-semibold">
+                  💡 Kata Kunci: Urutan <strong>AB = BA</strong> (dianggap sama). Contoh: Memilih tim basket, berjabat tangan, mengambil bola secara acak, atau memilih soal ujian.
+                </div>
+              `
+            },
+            {
+              heading: "2. Rumus Kombinasi (r unsur dari n unsur)",
+              content: `
+                <div class="math-formula-box mb-2 flex items-center gap-2 flex-wrap">
+                  <span>C(n, r) = ₙCᵣ =</span>
+                  <span class="frac text-amber-300"><span>n!</span><span>r! · (n − r)!</span></span>
+                  <span class="text-sm font-normal text-slate-300 ml-2">(dengan r ≤ n)</span>
+                </div>
+                <p class="text-sm text-slate-700">Sifat simetri: <strong>C(n, r) = C(n, n − r)</strong> dan <strong>C(n, 0) = C(n, n) = 1</strong>.</p>
+              `
+            },
+            {
+              heading: "3. Perbedaan Utama: Permutasi vs Kombinasi",
+              content: `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                  <div class="bg-purple-50 border-2 border-purple-400 p-2.5 rounded-lg">
+                    <div class="font-bold text-purple-900 mb-1">PERMUTASI (Urutan Penting)</div>
+                    <p class="text-slate-700">Memilih Budi (Ketua) &amp; Ani (Wakil) <strong>berbeda</strong> dengan Ani (Ketua) &amp; Budi (Wakil).</p>
+                  </div>
+                  <div class="bg-emerald-50 border-2 border-emerald-500 p-2.5 rounded-lg">
+                    <div class="font-bold text-emerald-900 mb-1">KOMBINASI (Urutan Abai)</div>
+                    <p class="text-slate-700">Memilih Budi &amp; Ani menjadi anggota tim piket <strong>sama saja</strong> dengan Ani &amp; Budi.</p>
+                  </div>
+                </div>
+              `
+            },
+            {
+              heading: "4. Contoh Soal & Penerapan",
+              content: `
+                <div class="bg-white p-3 rounded-lg border border-amber-300 space-y-1.5">
+                  <p class="font-bold text-amber-900">Soal: Memilih Tim Perwakilan Sekolah</p>
+                  <p>Dari <strong>7 siswa</strong> akan dipilih <strong>3 siswa</strong> sebagai tim cerdas cermat. Banyak tim yang dapat dibentuk adalah...</p>
+                  <p class="text-slate-700">
+                    <strong>Penyelesaian:</strong> Karena posisi anggota setara (urutan tidak berpengaruh):<br>
+                    C(7, 3) = <span class="frac"><span>7!</span><span>3! · 4!</span></span> = <span class="frac"><span>7 × 6 × 5 × 4!</span><span>(3 × 2 × 1) · 4!</span></span> = <strong>35 tim</strong>.
+                  </p>
+                </div>
+              `
+            }
+          ]
+        },
+        questions: [
+          {
+            diff: "MUDAH",
+            q: "Nilai dari C(6, 2) adalah ...",
+            options: ["12", "15", "30", "36"],
+            answer: 1,
+            explanation: "C(6, 2) = 6! / (2! × 4!) = (6 × 5) / 2 = 15."
+          },
+          {
+            diff: "MUDAH",
+            q: "Dalam sebuah pertemuan terdapat 8 orang yang saling berjabat tangan satu sama lain. Banyak jabat tangan yang terjadi adalah ...",
+            options: ["16", "28", "56", "64"],
+            answer: 1,
+            explanation: "Setiap jabat tangan melibatkan 2 orang tanpa memperhatikan urutan: C(8, 2) = (8 × 7) / 2 = 28."
+          },
+          {
+            diff: "SEDANG",
+            q: "Seorang siswa diminta mengerjakan 7 dari 10 soal ujian, tetapi soal nomor 1 sampai 3 wajib dikerjakan. Banyak pilihan soal yang dapat diambil siswa tersebut adalah ...",
+            options: ["21", "35", "84", "120"],
+            answer: 1,
+            explanation: "3 soal wajib sudah terpilih, siswa tinggal memilih 7 − 3 = 4 soal dari 10 − 3 = 7 soal tersisa: C(7, 4) = (7 × 6 × 5) / 6 = 35."
+          },
+          {
+            diff: "SEDANG",
+            q: "Sebuah kotak berisi 5 bola merah dan 4 bola biru. Jika diambil 3 bola sekaligus secara acak, banyak cara terambilnya 2 bola merah dan 1 bola biru adalah ...",
+            options: ["14", "20", "40", "80"],
+            answer: 2,
+            explanation: "C(5, 2) × C(4, 1) = 10 × 4 = 40 cara."
+          },
+          {
+            diff: "SULIT",
+            q: "Dari 6 pria dan 4 wanita akan dibentuk panitia beranggotakan 4 orang yang terdiri dari paling sedikit 3 pria. Banyak susunan panitia yang dapat dibentuk adalah ...",
+            options: ["60", "80", "95", "115"],
+            answer: 2,
+            explanation: "Kasus 1 (3 pria & 1 wanita): C(6,3) × C(4,1) = 20 × 4 = 80. Kasus 2 (4 pria & 0 wanita): C(6,4) × C(4,0) = 15 × 1 = 15. Total = 80 + 15 = 95."
+          }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 3. GAME STATE & SAVE SYSTEM
+    // ==========================================
+    const STORAGE_KEY = "prob_world_save_v2";
+
+    let gameState = {
+      unlockedIslands: [true, false, false, false],
+      solvedQuestions: [
+        [false, false, false, false, false],
+        [false, false, false, false, false],
+        [false, false, false, false, false],
+        [false, false, false, false, false]
+      ],
+      collectedGems: [
+        [false, false, false, false, false, false],
+        [false, false, false, false, false, false],
+        [false, false, false, false, false, false],
+        [false, false, false, false, false, false]
+      ],
+      openedChests: [false, false, false, false],
+      gems: 0,
+      score: 0,
+      reflectionDone: false,
+      reflectionAnswers: null
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          gameState = { ...gameState, ...parsed };
+          document.getElementById('savedProgressInfo').classList.remove('hidden');
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+      } catch (e) {}
+    }
+
+    function resetGame() {
+      sfx.click();
+      localStorage.removeItem(STORAGE_KEY);
+      gameState = {
+        unlockedIslands: [true, false, false, false],
+        solvedQuestions: [
+          [false, false, false, false, false],
+          [false, false, false, false, false],
+          [false, false, false, false, false],
+          [false, false, false, false, false]
+        ],
+        collectedGems: [
+          [false, false, false, false, false, false],
+          [false, false, false, false, false, false],
+          [false, false, false, false, false, false],
+          [false, false, false, false, false, false]
+        ],
+        openedChests: [false, false, false, false],
+        gems: 0,
+        score: 0,
+        reflectionDone: false,
+        reflectionAnswers: null
+      };
+      closeModal('finalModal');
+      switchIsland(0);
+      updateHUD();
+      showToast("PERMAINAN DIULANG!");
+    }
+
+    // ==========================================
+    // 4. WORLD LEVEL GEOMETRY & ENTITIES
+    // ==========================================
+    const WORLD_WIDTH = 1750;
+    let currentIsland = 0;
+
+    // Platform definitions per island (x, y from ground, w, h)
+    const ISLAND_LAYOUTS = [
+      // Island 0: Factorial Forest
+      {
+        platforms: [
+          { x: 260, yOff: 95, w: 150, h: 28 },
+          { x: 470, yOff: 170, w: 160, h: 28 },
+          { x: 700, yOff: 110, w: 170, h: 28 },
+          { x: 940, yOff: 185, w: 160, h: 28 },
+          { x: 1170, yOff: 120, w: 170, h: 28 }
+        ],
+        gems: [
+          { x: 320, yOff: 140 },
+          { x: 530, yOff: 215 },
+          { x: 770, yOff: 155 },
+          { x: 1005, yOff: 230 },
+          { x: 1240, yOff: 165 },
+          { x: 1450, yOff: 55 }
+        ],
+        npcX: 210,
+        quizStoneX: 610,
+        chestX: 1110,
+        portalX: 1580
+      },
+      // Island 1: Counting Island
+      {
+        platforms: [
+          { x: 250, yOff: 105, w: 140, h: 28 },
+          { x: 450, yOff: 185, w: 150, h: 28 },
+          { x: 670, yOff: 230, w: 150, h: 28 },
+          { x: 890, yOff: 145, w: 170, h: 28 },
+          { x: 1130, yOff: 190, w: 160, h: 28 }
+        ],
+        gems: [
+          { x: 305, yOff: 150 },
+          { x: 510, yOff: 230 },
+          { x: 730, yOff: 275 },
+          { x: 960, yOff: 190 },
+          { x: 1195, yOff: 235 },
+          { x: 1420, yOff: 55 }
+        ],
+        npcX: 200,
+        quizStoneX: 620,
+        chestX: 1080,
+        portalX: 1580
+      },
+      // Island 2: Permutation Kingdom
+      {
+        platforms: [
+          { x: 270, yOff: 100, w: 150, h: 28 },
+          { x: 490, yOff: 175, w: 150, h: 28 },
+          { x: 710, yOff: 105, w: 160, h: 28 },
+          { x: 940, yOff: 190, w: 160, h: 28 },
+          { x: 1180, yOff: 125, w: 160, h: 28 }
+        ],
+        gems: [
+          { x: 330, yOff: 145 },
+          { x: 550, yOff: 220 },
+          { x: 775, yOff: 150 },
+          { x: 1005, yOff: 235 },
+          { x: 1245, yOff: 170 },
+          { x: 1460, yOff: 55 }
+        ],
+        npcX: 220,
+        quizStoneX: 640,
+        chestX: 1130,
+        portalX: 1580
+      },
+      // Island 3: Combination Treasure
+      {
+        platforms: [
+          { x: 250, yOff: 110, w: 150, h: 28 },
+          { x: 470, yOff: 190, w: 160, h: 28 },
+          { x: 700, yOff: 235, w: 160, h: 28 },
+          { x: 930, yOff: 150, w: 160, h: 28 },
+          { x: 1160, yOff: 195, w: 160, h: 28 }
+        ],
+        gems: [
+          { x: 310, yOff: 155 },
+          { x: 535, yOff: 235 },
+          { x: 765, yOff: 280 },
+          { x: 995, yOff: 195 },
+          { x: 1225, yOff: 240 },
+          { x: 1450, yOff: 55 }
+        ],
+        npcX: 200,
+        quizStoneX: 615,
+        chestX: 1100,
+        portalX: 1580
+      }
+    ];
+
+    // ==========================================
+    // 5. PLAYER PHYSICS & ENGINE
+    // ==========================================
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let cw = window.innerWidth;
+    let ch = window.innerHeight;
+    let groundY = ch - 90;
+
+    function resizeCanvas() {
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      canvas.width = cw;
+      canvas.height = ch;
+      groundY = Math.max(260, ch - 85);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const player = {
+      x: 90,
+      y: 100,
+      w: 34,
+      h: 46,
+      vx: 0,
+      vy: 0,
+      speed: 4.6,
+      jumpPower: -12.8,
+      grounded: false,
+      facing: 1,
+      walkFrame: 0
+    };
+
+    const keys = { left: false, right: false, up: false };
+    let cameraX = 0;
+    let particles = [];
+    let nearbyInteractable = null;
+    let gameActive = false;
+    let animTick = 0;
+
+    // Clouds & Decorative trees
+    const clouds = [
+      { x: 120, y: 75, s: 1.1, spd: 0.22 },
+      { x: 460, y: 110, s: 0.9, spd: 0.16 },
+      { x: 860, y: 65, s: 1.25, spd: 0.25 },
+      { x: 1280, y: 95, s: 1.0, spd: 0.18 },
+      { x: 1620, y: 70, s: 1.15, spd: 0.2 }
+    ];
+
+    function spawnParticles(x, y, color, count = 12) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 6,
+          vy: (Math.random() - 0.8) * 6,
+          life: 32 + Math.random() * 15,
+          color,
+          size: 4 + Math.random() * 4
+        });
+      }
+    }
+
+    // Keyboard Controls
+    window.addEventListener('keydown', (e) => {
+      if (isAnyModalOpen()) {
+        if (e.key === 'Escape') closeAllModals();
+        return;
+      }
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') {
+        if (!keys.up && player.grounded && gameActive) {
+          player.vy = player.jumpPower;
+          player.grounded = false;
+          sfx.jump();
+        }
+        keys.up = true;
+      }
+      if ((e.key === 'e' || e.key === 'E' || e.key === 'Enter') && gameActive) {
+        triggerInteraction();
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') keys.up = false;
+    });
+
+    // Touch Button Listeners
+    function bindTouchBtn(id, keyName) {
+      const el = document.getElementById(id);
+      el.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        if (keyName === 'up') {
+          if (player.grounded && gameActive) {
+            player.vy = player.jumpPower;
+            player.grounded = false;
+            sfx.jump();
+          }
+        } else {
+          keys[keyName] = true;
+        }
+      }, { passive: false });
+      el.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        if (keyName !== 'up') keys[keyName] = false;
+      });
+    }
+    bindTouchBtn('btnLeft', 'left');
+    bindTouchBtn('btnRight', 'right');
+    bindTouchBtn('btnJump', 'up');
+
+    // Canvas Click Interaction (Click NPC/Chest/Stone/Portal directly)
+    canvas.addEventListener('click', (e) => {
+      if (!gameActive || isAnyModalOpen()) return;
+      const rect = canvas.getBoundingClientRect();
+      const clickX = (e.clientX - rect.left) + cameraX;
+      const clickY = (e.clientY - rect.top);
+      const layout = ISLAND_LAYOUTS[currentIsland];
+
+      if (Math.abs(clickX - layout.npcX) < 55 && Math.abs(clickY - (groundY - 35)) < 65) {
+        openMaterialModal(currentIsland);
+      } else if (Math.abs(clickX - layout.quizStoneX) < 55 && Math.abs(clickY - (groundY - 30)) < 60) {
+        openQuizModal(currentIsland);
+      } else if (Math.abs(clickX - layout.chestX) < 55 && Math.abs(clickY - (groundY - 25)) < 55) {
+        interactChest();
+      } else if (Math.abs(clickX - layout.portalX) < 60 && Math.abs(clickY - (groundY - 45)) < 75) {
+        interactPortal();
+      }
+    });
+
+    function updatePhysics() {
+      animTick++;
+
+      // Clouds drift
+      clouds.forEach(c => {
+        c.x += c.spd;
+        if (c.x > WORLD_WIDTH + 100) c.x = -120;
+      });
+
+      // Particles
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.25;
+        p.life--;
+      });
+      particles = particles.filter(p => p.life > 0);
+
+      if (!gameActive || isAnyModalOpen()) return;
+
+      // Horizontal Movement
+      if (keys.left) {
+        player.vx = -player.speed;
+        player.facing = -1;
+        player.walkFrame += 0.22;
+      } else if (keys.right) {
+        player.vx = player.speed;
+        player.facing = 1;
+        player.walkFrame += 0.22;
+      } else {
+        player.vx *= 0.75;
+        if (Math.abs(player.vx) < 0.2) player.vx = 0;
+        player.walkFrame = 0;
+      }
+
+      player.x += player.vx;
+      if (player.x < 20) player.x = 20;
+      if (player.x > WORLD_WIDTH - player.w - 20) player.x = WORLD_WIDTH - player.w - 20;
+
+      // Gravity & Vertical Movement
+      const prevBottom = player.y + player.h;
+      player.vy += 0.58;
+      player.y += player.vy;
+      player.grounded = false;
+
+      // Platform Collisions (One-way from top)
+      const layout = ISLAND_LAYOUTS[currentIsland];
+      if (player.vy >= 0) {
+        for (const plat of layout.platforms) {
+          const platY = groundY - plat.yOff;
+          if (
+            player.x + player.w - 6 > plat.x &&
+            player.x + 6 < plat.x + plat.w &&
+            prevBottom <= platY + 10 &&
+            player.y + player.h >= platY
+          ) {
+            player.y = platY - player.h;
+            player.vy = 0;
+            player.grounded = true;
+          }
+        }
+      }
+
+      // Ground Collision
+      if (player.y + player.h >= groundY) {
+        player.y = groundY - player.h;
+        player.vy = 0;
+        player.grounded = true;
+      }
+
+      // Gem Collection
+      layout.gems.forEach((g, idx) => {
+        if (!gameState.collectedGems[currentIsland][idx]) {
+          const gx = g.x;
+          const gy = groundY - g.yOff;
+          const px = player.x + player.w / 2;
+          const py = player.y + player.h / 2;
+          if (Math.hypot(px - gx, py - gy) < 34) {
+            gameState.collectedGems[currentIsland][idx] = true;
+            gameState.gems += 25;
+            gameState.score += 25;
+            sfx.gem();
+            spawnParticles(gx, gy, "#38bdf8", 14);
+            showToast("+25 💎 GEMS!");
+            updateHUD();
+            saveProgress();
+          }
+        }
+      });
+
+      // Check Proximity to Interactables
+      const pCenter = player.x + player.w / 2;
+      nearbyInteractable = null;
+
+      if (Math.abs(pCenter - layout.npcX) < 58) {
+        nearbyInteractable = { type: 'npc', label: `BICARA DENGAN ${ISLANDS_DATA[currentIsland].npcName.toUpperCase()}` };
+      } else if (Math.abs(pCenter - layout.quizStoneX) < 58) {
+        nearbyInteractable = { type: 'quiz', label: 'BUKA LATIHAN SOAL (5 SOAL)' };
+      } else if (Math.abs(pCenter - layout.chestX) < 58) {
+        nearbyInteractable = { type: 'chest', label: 'BUKA PETI HARTA KARUN' };
+      } else if (Math.abs(pCenter - layout.portalX) < 62) {
+        const portalLabel = currentIsland < 3 ? 'MASUK PORTAL PULAU BERIKUTNYA' : 'MASUK KUIL REFLEKSI AKHIR';
+        nearbyInteractable = { type: 'portal', label: portalLabel };
+      }
+
+      const promptEl = document.getElementById('interactPrompt');
+      if (nearbyInteractable) {
+        document.getElementById('interactText').textContent = nearbyInteractable.label;
+        promptEl.classList.remove('hidden');
+      } else {
+        promptEl.classList.add('hidden');
+      }
+
+      // Camera Follow
+      const targetCam = player.x - cw * 0.38;
+      cameraX += (targetCam - cameraX) * 0.12;
+      cameraX = Math.max(0, Math.min(WORLD_WIDTH - cw, cameraX));
+    }
+
+    // ==========================================
+    // 6. PIXEL ART RENDERER (GROWTOPIA STYLE)
+    // ==========================================
+    function drawWorld() {
+      const island = ISLANDS_DATA[currentIsland];
+      const theme = island.theme;
+      const layout = ISLAND_LAYOUTS[currentIsland];
+
+      // 1. Sky Gradient
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+      skyGrad.addColorStop(0, theme.skyTop);
+      skyGrad.addColorStop(1, theme.skyBottom);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Sun / Moon Pixel Circle
+      ctx.fillStyle = "rgba(255, 245, 180, 0.85)";
+      ctx.fillRect(cw - 140, 55, 56, 56);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
+      ctx.fillRect(cw - 148, 63, 72, 40);
+
+      // 2. Parallax Pixel Clouds
+      clouds.forEach(c => {
+        const cx = c.x - cameraX * 0.35;
+        if (cx < -160 || cx > cw + 160) return;
+        ctx.fillStyle = "rgba(255,255,255,0.88)";
+        const w = 90 * c.s;
+        const h = 28 * c.s;
+        ctx.fillRect(cx, c.y, w, h);
+        ctx.fillRect(cx + 16 * c.s, c.y - 14 * c.s, w - 32 * c.s, 16 * c.s);
+      });
+
+      // 3. Distant Pixel Hills
+      ctx.fillStyle = "rgba(20, 45, 65, 0.18)";
+      for (let hx = -200; hx < WORLD_WIDTH + 300; hx += 340) {
+        const drawHx = hx - cameraX * 0.55;
+        ctx.beginPath();
+        ctx.moveTo(drawHx, groundY);
+        ctx.lineTo(drawHx + 140, groundY - 125);
+        ctx.lineTo(drawHx + 290, groundY);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      ctx.save();
+      ctx.translate(-Math.floor(cameraX), 0);
+
+      // 4. Growtopia-Style Pixel Trees & Background Buildings
+      const treePositions = [110, 390, 840, 1340, 1680];
+      treePositions.forEach((tx, idx) => {
+        drawPixelTree(tx, groundY, theme, idx % 2 === 0 ? 1 : 0.85);
+      });
+
+      // School/Temple Landmark Structure near NPC
+      drawPixelTemple(layout.npcX - 55, groundY, theme.accent);
+
+      // 5. Dirt & Grass Tile Ground (Growtopia Grid Blocks)
+      const tileSize = 32;
+      const startCol = Math.floor(cameraX / tileSize);
+      const endCol = startCol + Math.ceil(cw / tileSize) + 2;
+
+      for (let col = startCol; col <= endCol; col++) {
+        const bx = col * tileSize;
+        // Top grass block
+        ctx.fillStyle = theme.groundDirt;
+        ctx.fillRect(bx, groundY, tileSize, tileSize);
+        ctx.fillStyle = theme.groundTop;
+        ctx.fillRect(bx, groundY, tileSize, 10);
+        ctx.fillRect(bx + 4, groundY + 10, 8, 4);
+        ctx.fillRect(bx + 20, groundY + 10, 8, 5);
+        ctx.strokeStyle = "rgba(0,0,0,0.22)";
+        ctx.strokeRect(bx, groundY, tileSize, tileSize);
+
+        // Lower dirt blocks
+        for (let row = 1; row < 6; row++) {
+          const by = groundY + row * tileSize;
+          if (by > ch) break;
+          ctx.fillStyle = row % 2 === 0 ? theme.groundDark : theme.groundDirt;
+          ctx.fillRect(bx, by, tileSize, tileSize);
+          // Pixel pebbles
+          ctx.fillStyle = "rgba(0,0,0,0.18)";
+          ctx.fillRect(bx + 8, by + 10, 6, 6);
+          ctx.fillRect(bx + 20, by + 22, 5, 5);
+          ctx.strokeStyle = "rgba(0,0,0,0.25)";
+          ctx.strokeRect(bx, by, tileSize, tileSize);
+        }
+      }
+
+      // 6. Floating Platforms
+      layout.platforms.forEach(plat => {
+        const py = groundY - plat.yOff;
+        ctx.fillStyle = theme.groundDirt;
+        ctx.fillRect(plat.x, py, plat.w, plat.h);
+        ctx.fillStyle = theme.groundTop;
+        ctx.fillRect(plat.x, py, plat.w, 8);
+        ctx.strokeStyle = "#1b1b1b";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(plat.x, py, plat.w, plat.h);
+
+        // Block vertical dividers
+        for (let sx = plat.x + 32; sx < plat.x + plat.w; sx += 32) {
+          ctx.beginPath();
+          ctx.moveTo(sx, py);
+          ctx.lineTo(sx, py + plat.h);
+          ctx.stroke();
+        }
+      });
+
+      // 7. Floating Gems
+      layout.gems.forEach((g, idx) => {
+        if (gameState.collectedGems[currentIsland][idx]) return;
+        const gx = g.x;
+        const gy = groundY - g.yOff + Math.sin(animTick * 0.08 + idx) * 5;
+        drawPixelGem(gx, gy);
+      });
+
+      // 8. Interactables: NPC, Quiz Stone, Treasure Chest, Portal
+      drawNPC(layout.npcX, groundY, island.npcName, island.npcIcon);
+      drawQuizStone(layout.quizStoneX, groundY, currentIsland);
+      drawTreasureChest(layout.chestX, groundY, gameState.openedChests[currentIsland]);
+      drawPortal(layout.portalX, groundY, currentIsland);
+
+      // 9. Player Character
+      drawPlayer(player.x, player.y, player.w, player.h, player.facing, player.walkFrame);
+
+      // 10. Particles
+      particles.forEach(p => {
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+      });
+
+      ctx.restore();
+    }
+
+    function drawPixelTree(x, gY, theme, scale) {
+      const trunkW = 20 * scale;
+      const trunkH = 70 * scale;
+      ctx.fillStyle = "#5c3a21";
+      ctx.fillRect(x - trunkW / 2, gY - trunkH, trunkW, trunkH);
+      ctx.strokeStyle = "#2b190c";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x - trunkW / 2, gY - trunkH, trunkW, trunkH);
+
+      // Leaves blocks
+      ctx.fillStyle = theme.treeLeaves;
+      ctx.fillRect(x - 42 * scale, gY - trunkH - 42 * scale, 84 * scale, 48 * scale);
+      ctx.fillRect(x - 30 * scale, gY - trunkH - 74 * scale, 60 * scale, 36 * scale);
+      ctx.fillStyle = theme.treeHighlight;
+      ctx.fillRect(x - 34 * scale, gY - trunkH - 36 * scale, 26 * scale, 16 * scale);
+      ctx.fillRect(x - 18 * scale, gY - trunkH - 66 * scale, 22 * scale, 14 * scale);
+    }
+
+    function drawPixelTemple(x, gY, accent) {
+      // Base
+      ctx.fillStyle = "#d8d2c5";
+      ctx.fillRect(x, gY - 85, 110, 85);
+      ctx.strokeStyle = "#333";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, gY - 85, 110, 85);
+      // Roof
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.moveTo(x - 10, gY - 85);
+      ctx.lineTo(x + 55, gY - 125);
+      ctx.lineTo(x + 120, gY - 85);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Doorway
+      ctx.fillStyle = "#2b2d42";
+      ctx.fillRect(x + 40, gY - 48, 30, 48);
+    }
+
+    function drawPixelGem(x, y) {
+      ctx.save();
+      ctx.translate(x, y);
+      // Diamond shape
+      ctx.fillStyle = "#00f5d4";
+      ctx.beginPath();
+      ctx.moveTo(0, -13);
+      ctx.lineTo(11, 0);
+      ctx.lineTo(0, 13);
+      ctx.lineTo(-11, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#003566";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      // Shine
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(-4, -5, 4, 4);
+      ctx.restore();
+    }
+
+    function drawNPC(x, gY, name, icon) {
+      const bob = Math.sin(animTick * 0.08) * 3;
+      // Body robe
+      ctx.fillStyle = "#3a0ca3";
+      ctx.fillRect(x - 14, gY - 44 + bob, 28, 44);
+      ctx.strokeStyle = "#10002b";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x - 14, gY - 44 + bob, 28, 44);
+      // Head
+      ctx.fillStyle = "#ffcdb2";
+      ctx.fillRect(x - 12, gY - 66 + bob, 24, 22);
+      ctx.strokeRect(x - 12, gY - 66 + bob, 24, 22);
+      // Wizard/Teacher Hat
+      ctx.fillStyle = "#f77f00";
+      ctx.fillRect(x - 16, gY - 74 + bob, 32, 8);
+      ctx.fillRect(x - 9, gY - 88 + bob, 18, 14);
+
+      // Floating Label Tag
+      ctx.font = "bold 11px 'Plus Jakarta Sans', sans-serif";
+      const label = `📖 ${name}`;
+      const tw = ctx.measureText(label).width + 16;
+      ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+      ctx.fillRect(x - tw / 2, gY - 116 + bob, tw, 22);
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(x - tw / 2, gY - 116 + bob, tw, 22);
+      ctx.fillStyle = "#fde047";
+      ctx.textAlign = "center";
+      ctx.fillText(label, x, gY - 101 + bob);
+    }
+
+    function drawQuizStone(x, gY, islandIdx) {
+      const solvedCount = gameState.solvedQuestions[islandIdx].filter(Boolean).length;
+      const complete = solvedCount === 5;
+      // Pedestal
+      ctx.fillStyle = "#64748b";
+      ctx.fillRect(x - 22, gY - 54, 44, 54);
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x - 22, gY - 54, 44, 54);
+      // Glowing Rune Screen
+      ctx.fillStyle = complete ? "#10b981" : "#f59e0b";
+      ctx.fillRect(x - 14, gY - 44, 28, 26);
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 13px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(complete ? "✔" : "?", x, gY - 26);
+
+      // Floating Label
+      const label = `⚔️ LATSOL (${solvedCount}/5)`;
+      ctx.font = "bold 11px 'Plus Jakarta Sans', sans-serif";
+      const tw = ctx.measureText(label).width + 16;
+      ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+      ctx.fillRect(x - tw / 2, gY - 84, tw, 22);
+      ctx.strokeStyle = complete ? "#34d399" : "#fb923c";
+      ctx.strokeRect(x - tw / 2, gY - 84, tw, 22);
+      ctx.fillStyle = complete ? "#6ee7b7" : "#fdba74";
+      ctx.fillText(label, x, gY - 69);
+    }
+
+    function drawTreasureChest(x, gY, isOpened) {
+      // Base
+      ctx.fillStyle = isOpened ? "#78350f" : "#b45309";
+      ctx.fillRect(x - 22, gY - 32, 44, 32);
+      ctx.strokeStyle = "#291503";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x - 22, gY - 32, 44, 32);
+      // Gold trim & lock
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillRect(x - 22, gY - 22, 44, 5);
+      ctx.fillRect(x - 5, gY - 25, 10, 11);
+
+      const label = isOpened ? "🎁 TERBUKA" : "🎁 PETI HADIAH";
+      ctx.font = "bold 11px 'Plus Jakarta Sans', sans-serif";
+      const tw = ctx.measureText(label).width + 14;
+      ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+      ctx.fillRect(x - tw / 2, gY - 60, tw, 20);
+      ctx.fillStyle = isOpened ? "#94a3b8" : "#fde047";
+      ctx.textAlign = "center";
+      ctx.fillText(label, x, gY - 46);
+    }
+
+    function drawPortal(x, gY, islandIdx) {
+      const solvedAll = gameState.solvedQuestions[islandIdx].every(Boolean);
+      const pulse = Math.sin(animTick * 0.1) * 4;
+
+      // Stone Arch
+      ctx.fillStyle = "#334155";
+      ctx.fillRect(x - 30, gY - 86, 60, 86);
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x - 30, gY - 86, 60, 86);
+
+      // Portal Vortex
+      ctx.fillStyle = solvedAll ? "#06b6d4" : "#475569";
+      ctx.fillRect(x - 20 + pulse / 2, gY - 76, 40 - pulse, 76);
+      if (solvedAll) {
+        ctx.fillStyle = "#cffafe";
+        ctx.fillRect(x - 10, gY - 64, 20, 52);
+      }
+
+      const label = solvedAll
+        ? (islandIdx < 3 ? "🌀 PORTAL TERBUKA" : "🏛️ KUIL REFLEKSI")
+        : "🔒 SELESAIKAN 5 SOAL";
+      ctx.font = "bold 11px 'Plus Jakarta Sans', sans-serif";
+      const tw = ctx.measureText(label).width + 16;
+      ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+      ctx.fillRect(x - tw / 2, gY - 114, tw, 22);
+      ctx.strokeStyle = solvedAll ? "#22d3ee" : "#94a3b8";
+      ctx.strokeRect(x - tw / 2, gY - 114, tw, 22);
+      ctx.fillStyle = solvedAll ? "#67e8f9" : "#cbd5e1";
+      ctx.textAlign = "center";
+      ctx.fillText(label, x, gY - 99);
+    }
+
+    function drawPlayer(x, y, w, h, facing, walkFrame) {
+      const legSwing = Math.sin(walkFrame) * 5;
+      // Legs
+      ctx.fillStyle = "#1e3a8a";
+      ctx.fillRect(x + 6, y + 32 + legSwing, 9, 14);
+      ctx.fillRect(x + 19, y + 32 - legSwing, 9, 14);
+
+      // Torso (Green adventurer shirt)
+      ctx.fillStyle = "#16a34a";
+      ctx.fillRect(x + 4, y + 16, 26, 18);
+      ctx.strokeStyle = "#052e16";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x + 4, y + 16, 26, 18);
+
+      // Head
+      ctx.fillStyle = "#fed7aa";
+      ctx.fillRect(x + 5, y, 24, 18);
+      ctx.strokeStyle = "#431407";
+      ctx.strokeRect(x + 5, y, 24, 18);
+
+      // Hair (Growtopia messy spiky hair)
+      ctx.fillStyle = "#451a03";
+      ctx.fillRect(x + 4, y - 4, 26, 7);
+      ctx.fillRect(x + 8, y - 8, 8, 5);
+      ctx.fillRect(x + 18, y - 7, 7, 4);
+
+      // Eyes
+      ctx.fillStyle = "#0f172a";
+      if (facing === 1) {
+        ctx.fillRect(x + 21, y + 7, 4, 5);
+      } else {
+        ctx.fillRect(x + 9, y + 7, 4, 5);
+      }
+    }
+
+    function gameLoop() {
+      updatePhysics();
+      drawWorld();
+      requestAnimationFrame(gameLoop);
+    }
+
+    // ==========================================
+    // 7. INTERACTIONS & MODALS LOGIC
+    // ==========================================
+    function startGame() {
+      sfx.click();
+      document.getElementById('mainMenu').classList.add('hidden');
+      document.getElementById('hud').classList.remove('hidden');
+      gameActive = true;
+      checkOrientation();
+      updateHUD();
+      showToast(`SELAMAT DATANG DI ${ISLANDS_DATA[currentIsland].name}!`);
+    }
+
+    function openMenuModal() {
+      sfx.click();
+      gameActive = false;
+      document.getElementById('mainMenu').classList.remove('hidden');
+      document.getElementById('hud').classList.add('hidden');
+      document.getElementById('touchControls').classList.add('hidden');
+      document.getElementById('interactPrompt').classList.add('hidden');
+    }
+
+    function openObjectivesModal() {
+      sfx.click();
+      document.getElementById('objectivesModal').classList.remove('hidden');
+    }
+
+    function openGuideModal() {
+      sfx.click();
+      document.getElementById('guideModal').classList.remove('hidden');
+    }
+
+    function openAllMaterialsModal() {
+      sfx.click();
+      document.getElementById('matTabs').classList.remove('hidden');
+      document.getElementById('matStartQuizBtn').classList.add('hidden');
+      renderMaterial(0, true);
+      document.getElementById('materialModal').classList.remove('hidden');
+    }
+
+    function openMaterialModal(islandIdx) {
+      sfx.click();
+      document.getElementById('matTabs').classList.add('hidden');
+      document.getElementById('matStartQuizBtn').classList.remove('hidden');
+      renderMaterial(islandIdx, false);
+      document.getElementById('materialModal').classList.remove('hidden');
+    }
+
+    function renderMaterial(islandIdx, showTabs) {
+      const data = ISLANDS_DATA[islandIdx];
+      document.getElementById('matNpcIcon').textContent = data.npcIcon;
+      document.getElementById('matTitle').textContent = data.material.title;
+      document.getElementById('matSubtitle').textContent = data.material.subtitle;
+
+      const body = document.getElementById('matBody');
+      body.innerHTML = data.material.sections.map(sec => `
+        <div class="bg-white/90 p-3.5 sm:p-4 rounded-lg border border-amber-300 shadow-sm">
+          <h3 class="font-bold text-amber-950 text-base sm:text-lg mb-2 flex items-center gap-2 border-b border-amber-200 pb-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-600 inline-block"></span>
+            ${sec.heading}
+          </h3>
+          <div class="text-slate-800 space-y-2 leading-relaxed">
+            ${sec.content}
+          </div>
+        </div>
+      `).join('');
+      body.scrollTop = 0;
+    }
+
+    // Quiz Modal Logic
+    let activeQuizIsland = 0;
+    let activeQuestionIndex = 0;
+
+    function openQuizModal(islandIdx) {
+      sfx.click();
+      activeQuizIsland = islandIdx;
+      // Start at first unsolved question, or 0 if all solved
+      const firstUnsolved = gameState.solvedQuestions[islandIdx].findIndex(v => !v);
+      activeQuestionIndex = firstUnsolved === -1 ? 0 : firstUnsolved;
+
+      document.getElementById('quizHeaderTitle').textContent = `LATIHAN SOAL • ${ISLANDS_DATA[islandIdx].name}`;
+      renderQuizQuestion();
+      document.getElementById('quizModal').classList.remove('hidden');
+    }
+
+    function renderQuizQuestion() {
+      const island = ISLANDS_DATA[activeQuizIsland];
+      const qObj = island.questions[activeQuestionIndex];
+      const isSolved = gameState.solvedQuestions[activeQuizIsland][activeQuestionIndex];
+
+      // Navigator Pills
+      const pillsEl = document.getElementById('quizPills');
+      pillsEl.innerHTML = island.questions.map((_, i) => {
+        const solved = gameState.solvedQuestions[activeQuizIsland][i];
+        const current = i === activeQuestionIndex;
+        let cls = "flex-1 py-1.5 text-xs font-bold rounded border-2 cursor-pointer transition ";
+        if (current) cls += "bg-amber-400 text-slate-950 border-amber-900 scale-105";
+        else if (solved) cls += "bg-emerald-600 text-white border-emerald-900";
+        else cls += "bg-slate-700 text-slate-200 border-slate-900";
+        return `<button onclick="selectQuizIndex(${i})" class="${cls}">SOAL ${i + 1} ${solved ? '✔' : ''}</button>`;
+      }).join('');
+
+      // Difficulty & Status
+      const diffEl = document.getElementById('quizDiffBadge');
+      diffEl.textContent = `TINGKAT: ${qObj.diff}`;
+      diffEl.className = "px-2.5 py-1 rounded text-xs font-bold uppercase text-white " +
+        (qObj.diff === "MUDAH" ? "bg-emerald-700" : qObj.diff === "SEDANG" ? "bg-amber-600" : "bg-rose-700");
+
+      document.getElementById('quizStatusBadge').textContent = isSolved ? "✅ SUDAH TERJAWAB (+100 💎)" : "Hadiah: +100 💎 & +100 Skor";
+      document.getElementById('quizQuestionText').textContent = `${activeQuestionIndex + 1}. ${qObj.q}`;
+
+      // Options
+      const letters = ["A", "B", "C", "D"];
+      const optsEl = document.getElementById('quizOptions');
+      optsEl.innerHTML = qObj.options.map((opt, idx) => {
+        let btnStyle = "bg-white hover:bg-amber-100 text-slate-900 border-2 border-amber-700";
+        if (isSolved && idx === qObj.answer) {
+          btnStyle = "bg-emerald-100 text-emerald-950 border-2 border-emerald-600 ring-2 ring-emerald-400";
+        }
+        return `
+          <button onclick="submitQuizAnswer(${idx})" class="${btnStyle} p-3 rounded-lg text-left font-clean font-semibold text-sm sm:text-base flex items-center gap-3 shadow-sm transition">
+            <span class="w-7 h-7 rounded bg-amber-800 text-white font-bold text-xs flex items-center justify-center shrink-0">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Feedback box
+      const fbEl = document.getElementById('quizFeedback');
+      const nextBtn = document.getElementById('quizNextBtn');
+      const finishBtn = document.getElementById('quizFinishBtn');
+
+      if (isSolved) {
+        fbEl.className = "p-3.5 rounded-lg border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-clean text-sm sm:text-base mt-2";
+        fbEl.innerHTML = `<strong>✅ Jawaban Benar!</strong><br>${qObj.explanation}`;
+        fbEl.classList.remove('hidden');
+      } else {
+        fbEl.classList.add('hidden');
+      }
+
+      const allSolved = gameState.solvedQuestions[activeQuizIsland].every(Boolean);
+      nextBtn.classList.toggle('hidden', !(isSolved && activeQuestionIndex < 4));
+      finishBtn.classList.toggle('hidden', !allSolved);
+    }
+
+    function selectQuizIndex(idx) {
+      sfx.click();
+      activeQuestionIndex = idx;
+      renderQuizQuestion();
+    }
+
+    function submitQuizAnswer(selectedIdx) {
+      const qObj = ISLANDS_DATA[activeQuizIsland].questions[activeQuestionIndex];
+      const alreadySolved = gameState.solvedQuestions[activeQuizIsland][activeQuestionIndex];
+      const fbEl = document.getElementById('quizFeedback');
+
+      if (selectedIdx === qObj.answer) {
+        if (!alreadySolved) {
+          gameState.solvedQuestions[activeQuizIsland][activeQuestionIndex] = true;
+          gameState.gems += 100;
+          gameState.score += 100;
+          sfx.correct();
+          spawnParticles(player.x + 17, player.y, "#fde047", 20);
+          showToast("BENAR! +100 💎 & +100 SKOR!");
+
+          // Unlock next island if all 5 solved
+          if (gameState.solvedQuestions[activeQuizIsland].every(Boolean)) {
+            if (activeQuizIsland < 3) {
+              gameState.unlockedIslands[activeQuizIsland + 1] = true;
+            }
+          }
+          updateHUD();
+          saveProgress();
+        } else {
+          sfx.click();
+        }
+        renderQuizQuestion();
+      } else {
+        sfx.wrong();
+        fbEl.className = "p-3.5 rounded-lg border-2 border-rose-600 bg-rose-50 text-rose-950 font-clean text-sm sm:text-base mt-2";
+        fbEl.innerHTML = `<strong>❌ Kurang Tepat! Coba lagi ya.</strong><br><span class="text-slate-800"><strong>Petunjuk:</strong> ${qObj.explanation}</span>`;
+        fbEl.classList.remove('hidden');
+      }
+    }
+
+    function nextQuizQuestion() {
+      sfx.click();
+      if (activeQuestionIndex < 4) {
+        activeQuestionIndex++;
+        renderQuizQuestion();
+      }
+    }
+
+    function finishIslandQuiz() {
+      sfx.chest();
+      closeModal('quizModal');
+      if (currentIsland < 3) {
+        showToast(`🎉 PULAU ${currentIsland + 2} TERBUKA! BUKA PETI & MASUK PORTAL!`);
+      } else {
+        showToast("🎉 SEMUA PULAU SELESAI! MENUJU KUIL REFLEKSI!");
+      }
+    }
+
+    function interactChest() {
+      const allSolved = gameState.solvedQuestions[currentIsland].every(Boolean);
+      if (!allSolved) {
+        sfx.wrong();
+        showToast("🔒 SELESAIKAN 5 SOAL DI PULAU INI DULU!");
+        return;
+      }
+      if (gameState.openedChests[currentIsland]) {
+        sfx.click();
+        showToast("🎁 PETI INI SUDAH KAMU BUKA!");
+        return;
+      }
+      gameState.openedChests[currentIsland] = true;
+      gameState.gems += 200;
+      gameState.score += 200;
+      sfx.chest();
+      spawnParticles(ISLAND_LAYOUTS[currentIsland].chestX, groundY - 30, "#fbbf24", 28);
+      showToast("🎁 PETI TERBUKA! BONUS +200 💎!");
+      updateHUD();
+      saveProgress();
+    }
+
+    function interactPortal() {
+      const allSolved = gameState.solvedQuestions[currentIsland].every(Boolean);
+      if (!allSolved) {
+        sfx.wrong();
+        showToast("🔒 SELESAIKAN 5 SOAL UNTUK MEMBUKA PORTAL!");
+        return;
+      }
+      if (currentIsland < 3) {
+        switchIsland(currentIsland + 1);
+      } else {
+        sfx.chest();
+        if (gameState.reflectionDone) {
+          openFinalModal();
+        } else {
+          document.getElementById('reflectionModal').classList.remove('hidden');
+        }
+      }
+    }
+
+    function triggerInteraction() {
+      if (!nearbyInteractable) return;
+      if (nearbyInteractable.type === 'npc') openMaterialModal(currentIsland);
+      else if (nearbyInteractable.type === 'quiz') openQuizModal(currentIsland);
+      else if (nearbyInteractable.type === 'chest') interactChest();
+      else if (nearbyInteractable.type === 'portal') interactPortal();
+    }
+
+    function switchIsland(idx) {
+      if (!gameState.unlockedIslands[idx]) {
+        sfx.wrong();
+        showToast(`🔒 SELESAIKAN PULAU ${idx} TERLEBIH DAHULU!`);
+        return;
+      }
+      sfx.click();
+      currentIsland = idx;
+      player.x = 80;
+      player.y = 100;
+      player.vx = 0;
+      player.vy = 0;
+      cameraX = 0;
+      updateHUD();
+      showToast(`MEMASUKI ${ISLANDS_DATA[idx].name}`);
+    }
+
+    // Reflection & Final Modal
+    function submitReflection(e) {
+      e.preventDefault();
+      sfx.chest();
+      const answers = {
+        q1: document.getElementById('ref1').value.trim(),
+        q2: document.getElementById('ref2').value.trim(),
+        q3: document.getElementById('ref3').value.trim(),
+        q4: document.getElementById('ref4').value.trim(),
+        q5: document.getElementById('ref5').value.trim()
+      };
+      gameState.reflectionDone = true;
+      gameState.reflectionAnswers = answers;
+      gameState.score += 300;
+      gameState.gems += 300;
+      saveProgress();
+      updateHUD();
+      closeModal('reflectionModal');
+      openFinalModal();
+    }
+
+    function openFinalModal() {
+      const totalSolved = gameState.solvedQuestions.flat().filter(Boolean).length;
+      document.getElementById('finalScore').textContent = gameState.score;
+      document.getElementById('finalGems').textContent = `${gameState.gems} 💎`;
+      document.getElementById('finalSolved').textContent = `${totalSolved}/20`;
+
+      let rank = "APPRENTICE OF CHANCE";
+      if (gameState.score >= 3000) rank = "GRANDMASTER OF PROBABILITY";
+      else if (gameState.score >= 2200) rank = "MASTER COMBINATORICS";
+
+      document.getElementById('finalRank').textContent = rank;
+      if (gameState.reflectionAnswers) {
+        document.getElementById('refSummaryText').textContent =
+          `"Materi termudah: ${gameState.reflectionAnswers.q1} | Perbedaan permutasi & kombinasi: ${gameState.reflectionAnswers.q3}"`;
+      }
+      document.getElementById('finalModal').classList.remove('hidden');
+    }
+
+    // ==========================================
+    // 8. HUD & MODAL HELPERS
+    // ==========================================
+    function updateHUD() {
+      document.getElementById('hudIslandBadge').textContent = ISLANDS_DATA[currentIsland].shortName;
+      document.getElementById('hudGems').textContent = gameState.gems;
+      document.getElementById('hudScore').textContent = gameState.score;
+      const totalSolved = gameState.solvedQuestions.flat().filter(Boolean).length;
+      document.getElementById('hudProgress').textContent = `${totalSolved}/20`;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`navIsl${i}`);
+        const unlocked = gameState.unlockedIslands[i];
+        const done = gameState.solvedQuestions[i].every(Boolean);
+        btn.textContent = unlocked ? (done ? `✔P${i + 1}` : `P${i + 1}`) : `🔒P${i + 1}`;
+        if (i === currentIsland) {
+          btn.className = "px-2 py-1 text-[10px] sm:text-xs font-pixel rounded bg-amber-500 text-slate-950 font-bold";
+        } else if (unlocked) {
+          btn.className = "px-2 py-1 text-[10px] sm:text-xs font-pixel rounded bg-emerald-700 text-white";
+        } else {
+          btn.className = "px-2 py-1 text-[10px] sm:text-xs font-pixel rounded bg-slate-700 text-slate-400";
+        }
+      }
+    }
+
+    function closeModal(id) {
+      sfx.click();
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function closeAllModals() {
+      ['objectivesModal', 'guideModal', 'materialModal', 'quizModal', 'reflectionModal', 'finalModal'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    function isAnyModalOpen() {
+      return ['objectivesModal', 'guideModal', 'materialModal', 'quizModal', 'reflectionModal', 'finalModal']
+        .some(id => !document.getElementById(id).classList.contains('hidden'));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    // Boot
+    loadProgress();
+    updateHUD();
+    checkOrientation();
+    requestAnimationFrame(gameLoop);
+  </script>
+</body>
+</html>
